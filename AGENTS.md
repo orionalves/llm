@@ -1,0 +1,8 @@
+﻿- Nomes de variáveis, métodos, arquivos, diretórios, endpoints e etc... sempre em PT-BR (se possível acentuar). Não abreviar as palavras nos nomes de variáveis, métodos, arquivos, diretórios, endpoints e etc.
+- Comentários somente quando explicam o "porquê" de algo não óbvio. Não adicionar comentários triviais. Idioma de comentários: PT-BR.
+- Limites: máx. 100 caracteres por linha; máx. 100 linhas de código por arquivo (não contam comentários, importações nem linhas em branco).
+- Usar semver para gerar versões. Começar da versão. 0.1.0
+- O banco de dados sempre deve ser atualizado de acordo com o código. Sempre rode as migrações.
+- Mensagens de commit no estilo `correção:`, `novo_recurso:`, `refatoração:`, `ajuste:` (PT-BR).
+- Sempre commitar e abrir um Pull Request quando o usuário pedir algo.
+- Mudanças entram via Pull Request em `orionalves/llm`; o CI deve rodar o lint em todo o PR.
