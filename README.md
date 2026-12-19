@@ -4,7 +4,7 @@ Protótipo de aplicação nativa para Windows, em **C++20**, que conversa com AP
 compatíveis com OpenAI Chat Completions. Inclui streaming de respostas, histórico de
 conversa e recuperação de documentos local (RAG) com índice BM25 em memória.
 
-Versão atual: **0.1.0**.
+Versão atual: **0.2.0**.
 
 ## Por que é performático
 
@@ -87,7 +87,9 @@ prototipo_ia [opções] [--] [pergunta...]
   `--configuracao <arquivo>` e `--` para tratar o restante como pergunta.
 
 No modo de pergunta única, o texto da resposta vai para `stdout` e avisos vão para
-`stderr`, facilitando o uso em scripts.
+`stderr`, facilitando o uso em scripts. Enquanto a IA ainda não começou a responder, o
+console exibe a animação `⠋ Pensando...`; ela só aparece quando `stderr` é um terminal
+e é apagada assim que o primeiro trecho da resposta chega (ou em caso de erro).
 
 ## Recuperação de documentos
 
@@ -137,7 +139,8 @@ ferramentas/  lint de limites e servidor simulado em PowerShell
 ```
 
 Principais módulos: `principal.cpp` (entrada), `aplicacao.cpp` e `laco_interativo.cpp`
-(conversa), `cliente_llm.cpp` (requisição e streaming), `http_winhttp.cpp` (transporte),
+(conversa), `indicador_pensando.cpp` (animação de espera), `cliente_llm.cpp` (requisição
+e streaming), `http_winhttp.cpp` (transporte),
 `analisador_sse.cpp`, `json_*` (JSON), `indice_documentos.cpp` e `busca.cpp` (BM25).
 
 ## Limitações do protótipo

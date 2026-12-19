@@ -3,6 +3,7 @@
 #include "endereco_http.hpp"
 #include "http_winhttp_util.hpp"
 #include "texto_utf8.hpp"
+#include "versao.hpp"
 #include <string>
 
 namespace {
@@ -45,7 +46,8 @@ void receber_corpo(HINTERNET pedido, const RespostaHttp& resposta,
 RespostaHttp enviar_requisicao_http_streaming(const RequisicaoHttp& requisicao,
                                               const AoReceberBlocoHttp& ao_receber_bloco) {
     const EnderecoHttp endereco = analisar_endereco_http(requisicao.endereco);
-    const std::wstring agente = L"PrototipoIA/0.1";
+    const std::wstring agente =
+        texto_utf8_para_utf16(std::string("PrototipoIA/") + VERSAO_APLICACAO);
     AlcaWinHttp sessao(WinHttpOpen(agente.c_str(), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
                                    WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
     if (!sessao) falhar_http("falha ao abrir a sessão WinHTTP");

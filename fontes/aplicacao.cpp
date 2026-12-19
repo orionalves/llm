@@ -1,4 +1,5 @@
 #include "aplicacao.hpp"
+#include "indicador_pensando.hpp"
 #include "recuperacao.hpp"
 #include <iostream>
 #include <stdexcept>
@@ -30,7 +31,13 @@ void Aplicacao::inicializar() {
 std::string Aplicacao::enviar_pergunta(const std::string& pergunta, bool exibir_resposta) {
     const std::vector<Mensagem> mensagens =
         montar_mensagens_para_llm(configuracao_, indice_, historico_, pergunta);
-    const auto ao_receber_texto = [exibir_resposta](const std::string& texto) {
+    IndicadorPensando indicador(!configuracao_.depurar);
+    bool aguardando_resposta = true;
+    const auto ao_receber_texto = [&](const std::string& texto) {
+        if (aguardando_resposta) {
+            aguardando_resposta = false;
+            indicador.parar();
+        }
         if (!exibir_resposta) return;
         std::cout.write(texto.data(), static_cast<std::streamsize>(texto.size()));
         std::cout.flush();
